@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuis Kosakata Bahasa Jepang</title>
+  <title>クイサカタ</title>
   <style>
     :root {
       --bg: #0f172a;
-      --card: #1e293b;
-      --card-hover: #273549;
+      --surface: #1e293b;
+      --surface-hover: #334155;
       --border: #334155;
       --text: #f8fafc;
       --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
       --correct-bg: rgba(34, 197, 94, 0.18);
       --correct-border: #22c55e;
       --correct-text: #86efac;
@@ -26,12 +26,11 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
-      background-color: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: var(--bg);
       color: var(--text);
       min-height: 100vh;
       display: flex;
@@ -40,115 +39,106 @@
       padding: 16px;
     }
 
-    .container {
+    .app {
       width: 100%;
-      max-width: 540px;
-      background-color: var(--card);
+      max-width: 680px;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
     }
 
-    .hidden {
-      display: none !important;
-    }
-
-    /* Start Screen */
-    .start-screen {
+    .header {
       text-align: center;
+      margin-bottom: 20px;
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(59, 130, 246, 0.15);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.35);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      font-size: 1.6rem;
+    .header h1 {
+      font-size: 1.5rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .subtitle {
+    .header p {
       color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.5;
-      margin-bottom: 24px;
+      font-size: 0.92rem;
     }
 
+    /* Mode Selector */
     .mode-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-top: 18px;
     }
 
     .mode-btn {
-      background-color: var(--bg);
-      border: 1.5px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 14px;
       color: var(--text);
-      border-radius: 14px;
-      padding: 20px 14px;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+      text-align: left;
+      transition: all 0.18s ease;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 6px;
+      gap: 4px;
     }
 
     .mode-btn:hover {
       border-color: var(--primary);
-      background-color: var(--card-hover);
+      background: rgba(56, 189, 248, 0.1);
       transform: translateY(-2px);
     }
 
-    .mode-btn:active {
-      transform: translateY(0);
+    .mode-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
     }
 
-    .mode-count {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #60a5fa;
-    }
-
-    .mode-desc {
-      font-size: 0.85rem;
+    .mode-sub {
+      font-size: 0.82rem;
       color: var(--text-muted);
     }
 
-    /* Quiz Screen */
-    .quiz-header {
+    /* Quiz Top Bar */
+    .quiz-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
       font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 10px;
     }
 
-    .score-pill {
-      background-color: var(--bg);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 5px 12px;
       border-radius: 999px;
       font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stats span strong {
       color: var(--text);
     }
 
-    .progress-track {
+    .progress-wrap {
       width: 100%;
       height: 8px;
-      background-color: var(--bg);
+      background: var(--bg);
       border-radius: 999px;
       overflow: hidden;
       margin-bottom: 22px;
@@ -157,65 +147,62 @@
     .progress-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
       transition: width 0.25s ease;
     }
 
+    /* Question Card */
     .question-box {
-      background-color: var(--bg);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 28px 16px;
+      padding: 28px 18px;
       text-align: center;
       margin-bottom: 20px;
+      position: relative;
     }
 
-    .question-label {
-      font-size: 0.8rem;
+    .q-index-tag {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.75rem;
       color: var(--text-muted);
-      margin-bottom: 8px;
     }
 
-    .question-word {
-      font-size: 2.2rem;
+    .jp-word {
+      font-size: clamp(2rem, 6vw, 2.85rem);
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       line-height: 1.3;
-      word-break: keep-all;
     }
 
+    /* Choices */
     .options-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 10px;
-      margin-bottom: 18px;
     }
 
     .option-btn {
       width: 100%;
-      text-align: left;
-      background-color: var(--bg);
+      background: rgba(15, 23, 42, 0.75);
       border: 1.5px solid var(--border);
-      color: var(--text);
+      border-radius: 11px;
       padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 500;
+      color: var(--text);
+      font-size: 0.98rem;
+      text-align: left;
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
       display: flex;
       align-items: center;
       gap: 12px;
-      outline: none;
+      transition: all 0.15s ease;
     }
 
     .option-btn:hover:not(:disabled) {
       border-color: var(--primary);
-      background-color: var(--card-hover);
-    }
-
-    .option-btn:focus-visible {
-      border-color: var(--primary);
+      background: var(--surface-hover);
     }
 
     .option-btn:disabled {
@@ -223,14 +210,14 @@
     }
 
     .option-key {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
       width: 26px;
       height: 26px;
       border-radius: 7px;
-      background-color: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       font-size: 0.8rem;
       font-weight: 700;
       color: var(--text-muted);
@@ -238,67 +225,66 @@
     }
 
     .option-btn.correct {
-      background-color: var(--correct-bg);
+      background: var(--correct-bg);
       border-color: var(--correct-border);
       color: var(--correct-text);
     }
 
     .option-btn.correct .option-key {
-      background-color: var(--correct-border);
+      background: var(--correct-border);
       border-color: var(--correct-border);
       color: #052e16;
     }
 
     .option-btn.wrong {
-      background-color: var(--wrong-bg);
+      background: var(--wrong-bg);
       border-color: var(--wrong-border);
       color: var(--wrong-text);
     }
 
     .option-btn.wrong .option-key {
-      background-color: var(--wrong-border);
+      background: var(--wrong-border);
       border-color: var(--wrong-border);
       color: #450a0a;
     }
 
+    /* Footer Controls */
     .quiz-footer {
+      margin-top: 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
     }
 
-    .btn-secondary {
-      background-color: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 12px 16px;
+    .btn {
+      border: none;
       border-radius: 10px;
-      font-size: 0.9rem;
+      padding: 11px 18px;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
     }
 
     .btn-secondary:hover {
-      color: var(--text);
       border-color: var(--text-muted);
+      color: var(--text);
     }
 
     .btn-primary {
-      flex: 1;
-      background-color: var(--primary);
-      border: none;
-      color: #ffffff;
-      padding: 13px 20px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, opacity 0.15s ease;
+      background: var(--primary);
+      color: #082f49;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background-color: var(--primary-hover);
+      background: #7dd3fc;
     }
 
     .btn-primary:disabled {
@@ -307,38 +293,28 @@
     }
 
     /* Result Screen */
-    .result-screen {
+    .result-summary {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
       text-align: center;
-    }
-
-    .score-circle {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background-color: var(--bg);
-      border: 4px solid var(--primary);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      margin: 16px auto;
-    }
-
-    .score-percent {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: #60a5fa;
-    }
-
-    .score-fraction {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .result-message {
-      font-size: 1.05rem;
-      font-weight: 600;
       margin-bottom: 18px;
+    }
+
+    .score-big {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 6px 0;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
     }
 
     .review-header {
@@ -346,20 +322,20 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .filter-tabs {
+    .filter-group {
       display: flex;
       gap: 6px;
     }
 
     .filter-btn {
-      background-color: var(--bg);
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 8px;
       font-size: 0.8rem;
       cursor: pointer;
@@ -367,224 +343,399 @@
 
     .filter-btn.active {
       border-color: var(--primary);
-      color: var(--text);
-      background-color: rgba(59, 130, 246, 0.2);
+      color: var(--primary);
     }
 
     .review-list {
-      max-height: 260px;
+      max-height: 320px;
       overflow-y: auto;
-      text-align: left;
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 20px;
       padding-right: 4px;
     }
 
     .review-item {
-      background-color: var(--bg);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-left-width: 4px;
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-    }
-
-    .review-item.is-correct {
-      border-left-color: var(--correct-border);
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
     .review-item.is-wrong {
-      border-left-color: var(--wrong-border);
+      border-left: 4px solid var(--wrong-border);
+    }
+
+    .review-item.is-correct {
+      border-left: 4px solid var(--correct-border);
     }
 
     .review-jp {
+      font-size: 1.15rem;
       font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 4px;
     }
 
-    .review-detail {
-      font-size: 0.85rem;
-      color: var(--text-muted);
+    .review-ans {
+      text-align: right;
     }
 
-    .text-green {
-      color: var(--correct-text);
-      font-weight: 600;
-    }
-
-    .text-red {
-      color: var(--wrong-text);
-      font-weight: 600;
-    }
-
-    .result-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    @media (max-width: 420px) {
-      .container {
-        padding: 18px;
-      }
-
-      .question-word {
-        font-size: 1.85rem;
-      }
-
-      .option-btn {
-        padding: 11px 14px;
-        font-size: 0.95rem;
-      }
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <!-- Layar Awal -->
-    <div id="startScreen" class="start-screen">
-      <div class="badge">50 Kosakata • 6 Pilihan Jawaban</div>
-      <h1>Kuis Kosakata Jepang</h1>
-      <p class="subtitle">Pilih jumlah soal untuk mulai berlatih kosakata negara dan benda dalam bahasa Jepang.</p>
-      <div class="mode-grid">
-        <button type="button" class="mode-btn" onclick="startQuiz(25)">
-          <span class="mode-count">25 Soal</span>
-          <span class="mode-desc">Latihan Cepat (Acak)</span>
-        </button>
-        <button type="button" class="mode-btn" onclick="startQuiz(50)">
-          <span class="mode-count">50 Soal</span>
-          <span class="mode-desc">Semua Kosakata</span>
-        </button>
+  <div class="app">
+    <!-- START SCREEN -->
+    <section id="start-screen">
+      <div class="header">
+        <h1>クイサカタ</h1>
+        <p><strong>Built by Cak Sido</strong></p>
       </div>
-    </div>
+      <div class="mode-grid" id="mode-grid"></div>
+    </section>
 
-    <!-- Layar Kuis -->
-    <div id="quizScreen" class="hidden">
-      <div class="quiz-header">
-        <span id="questionCounter">Soal 1 / 25</span>
-        <span id="scoreDisplay" class="score-pill">Benar: 0</span>
-      </div>
-      <div class="progress-track">
-        <div id="progressBar" class="progress-fill"></div>
-      </div>
-
-      <div class="question-box">
-        <div class="question-label">Pilih arti yang tepat</div>
-        <div id="questionWord" class="question-word">ドア</div>
-      </div>
-
-      <div id="optionsContainer" class="options-list"></div>
-
-      <div class="quiz-footer">
-        <button type="button" class="btn-secondary" onclick="confirmQuit()">Menu</button>
-        <button type="button" id="nextBtn" class="btn-primary" onclick="nextQuestion()" disabled>Soal Berikutnya</button>
-      </div>
-    </div>
-
-    <!-- Layar Hasil -->
-    <div id="resultScreen" class="result-screen hidden">
-      <div class="badge" id="resultModeBadge">Mode 25 Soal</div>
-      <h1>Hasil Kuis</h1>
-      <div class="score-circle">
-        <div id="scorePercent" class="score-percent">0%</div>
-        <div id="scoreFraction" class="score-fraction">0 / 25</div>
-      </div>
-      <div id="resultMessage" class="result-message">Bagus!</div>
-
-      <div class="review-header">
-        <span>Ulasan Jawaban</span>
-        <div class="filter-tabs">
-          <button type="button" class="filter-btn active" onclick="filterReview('all', this)">Semua</button>
-          <button type="button" class="filter-btn" onclick="filterReview('wrong', this)">Salah</button>
-          <button type="button" class="filter-btn" onclick="filterReview('correct', this)">Benar</button>
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden">
+      <div class="quiz-top">
+        <span class="badge" id="active-mode-badge">Mode 1-25</span>
+        <div class="stats">
+          <span>Soal: <strong id="q-counter">1/25</strong></span>
+          <span>Benar: <strong id="score-counter">0</strong></span>
         </div>
       </div>
 
-      <div id="reviewList" class="review-list"></div>
-
-      <div class="result-actions">
-        <button type="button" class="btn-secondary" onclick="goToMenu()">Ganti Mode</button>
-        <button type="button" class="btn-primary" onclick="restartSameMode()">Ulangi Kuis</button>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
       </div>
-    </div>
+
+      <div class="question-box">
+        <span class="q-index-tag" id="card-num-tag">#1</span>
+        <div class="jp-word" id="jp-word">せかい</div>
+      </div>
+
+      <div class="options-list" id="options-list"></div>
+
+      <div class="quiz-footer">
+        <button class="btn btn-secondary" id="back-menu-btn">Ganti Mode</button>
+        <button class="btn btn-primary" id="next-btn" disabled>Soal Berikutnya</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result-screen" class="hidden">
+      <div class="result-summary">
+        <span class="badge" id="result-mode-badge">Mode 1-25</span>
+        <div class="score-big" id="final-score">0 / 25</div>
+        <p id="final-percent" style="color: var(--text-muted);">Akurasi: 0%</p>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="retry-btn">Ulangi & Acak Lagi</button>
+          <button class="btn btn-secondary" id="home-btn">Pilih Mode Lain</button>
+        </div>
+      </div>
+
+      <div class="review-header">
+        <strong style="font-size: 0.95rem;">Ulasan Jawaban</strong>
+        <div class="filter-group">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="wrong">Salah Saja</button>
+        </div>
+      </div>
+      <div class="review-list" id="review-list"></div>
+    </section>
   </div>
 
   <script>
     const VOCAB_DATA = [
-      { jp: "せかい", id: "dunia" },
-      { jp: "アジア", id: "asia" },
-      { jp: "ヨーロッパ", id: "eropa" },
-      { jp: "アフリカ", id: "afrika" },
-      { jp: "にほん", id: "jepang" },
-      { jp: "インドネシア", id: "indonesia" },
-      { jp: "ちゅうごく", id: "china" },
-      { jp: "かんこく", id: "korea selatan" },
-      { jp: "マルーシア", id: "malaysia" },
-      { jp: "タイ", id: "thailand" },
-      { jp: "フィリピン", id: "filipina" },
-      { jp: "ベトナム", id: "vietnam" },
-      { jp: "シンガポール", id: "singapura" },
-      { jp: "ブルネイ", id: "brunei" },
-      { jp: "ホンコン", id: "hongkong" },
-      { jp: "インド", id: "india" },
-      { jp: "サウジアラビア", id: "saudi arabia" },
-      { jp: "オーストラリア", id: "australia" },
-      { jp: "イギリス", id: "inggris" },
-      { jp: "ドイス", id: "jerman" },
-      { jp: "フランス", id: "perancis" },
-      { jp: "イタリア", id: "italia" },
-      { jp: "オランダ", id: "belanda" },
-      { jp: "スペイン", id: "spanyol" },
-      { jp: "ロシア", id: "rusia" },
-      { jp: "アメリカ", id: "amerika" },
-      { jp: "カナダ", id: "kanada" },
-      { jp: "ほん", id: "buku" },
-      { jp: "じしょ", id: "kamus" },
-      { jp: "しんぶん", id: "koran" },
-      { jp: "ざっし", id: "majalah" },
-      { jp: "はこ", id: "kotak" },
-      { jp: "かばん", id: "tas" },
-      { jp: "かぎ", id: "kunci" },
-      { jp: "えんぴつ", id: "pensil" },
-      { jp: "ボールペン", id: "ballpoint" },
-      { jp: "ペン", id: "pena" },
-      { jp: "ノート", id: "buku catatan" },
-      { jp: "かみ", id: "kertas" },
-      { jp: "たばこ", id: "rokok" },
-      { jp: "マッチ", id: "korek api" },
-      { jp: "はいざら", id: "asbak" },
-      { jp: "ライター", id: "korek gas/geretan" },
-      { jp: "つくえ", id: "meja" },
-      { jp: "いす", id: "kursi" },
-      { jp: "まど", id: "jendela" },
-      { jp: "でんき", id: "lampu listrik" },
-      { jp: "スイッチ", id: "saklar" },
-      { jp: "ドア", id: "pintu" },
-      { jp: "でレビ", id: "televisi" }
+      { no: 1, jp: "せかい", meaning: "sekai, DUNIA" },
+      { no: 2, jp: "アジア", meaning: "ajia, ASIA" },
+      { no: 3, jp: "ヨーロッパ", meaning: "yooroppa, EROPA" },
+      { no: 4, jp: "アフリカ", meaning: "afurika, AFRIKA" },
+      { no: 5, jp: "にほん", meaning: "nihon, JEPANG" },
+      { no: 6, jp: "インドネシア", meaning: "indoneshia, INDONESIA" },
+      { no: 7, jp: "ちゅうごく", meaning: "chuugoku, CHINA" },
+      { no: 8, jp: "かんこく", meaning: "kankoku, KOREA SELATAN" },
+      { no: 9, jp: "マレーシア", meaning: "mareeshia, MALAYSIA" },
+      { no: 10, jp: "タイ", meaning: "tai, THAILAND" },
+      { no: 11, jp: "フィリピン", meaning: "firipin, FILIPINA" },
+      { no: 12, jp: "ベトナム", meaning: "betonamu, VIETNAM" },
+      { no: 13, jp: "シンガポール", meaning: "shingapooru, SINGAPURA" },
+      { no: 14, jp: "ブルネイ", meaning: "burunei, BRUNEI" },
+      { no: 15, jp: "ホンコン", meaning: "honkon, HONGKONG" },
+      { no: 16, jp: "インド", meaning: "indo, INDIA" },
+      { no: 17, jp: "サウジアラビア", meaning: "saujiarabia, SAUDI ARABIA" },
+      { no: 18, jp: "オーストラリア", meaning: "oosutoraria, AUSTRALIA" },
+      { no: 19, jp: "イギリス", meaning: "igirisu, INGGRIS" },
+      { no: 20, jp: "ドイツ", meaning: "doitsu, JERMAN" },
+      { no: 21, jp: "フランス", meaning: "furansu, PERANCIS" },
+      { no: 22, jp: "イタリア", meaning: "itaria, ITALIA" },
+      { no: 23, jp: "オランダ", meaning: "oranda, BELANDA" },
+      { no: 24, jp: "スペイン", meaning: "supein, SPANYOL" },
+      { no: 25, jp: "ロシア", meaning: "roshia, RUSIA" },
+      { no: 26, jp: "アメリカ", meaning: "amerika, AMERIKA" },
+      { no: 27, jp: "カナダ", meaning: "kanada, KANADA" },
+      { no: 28, jp: "ほん", meaning: "hon, BUKU" },
+      { no: 29, jp: "じしょ", meaning: "jisho, KAMUS" },
+      { no: 30, jp: "しんぶん", meaning: "shinbun, KORAN" },
+      { no: 31, jp: "ざっし", meaning: "zasshi, MAJALAH" },
+      { no: 32, jp: "はこ", meaning: "hako, KOTAK" },
+      { no: 33, jp: "かばん", meaning: "kaban, TAS" },
+      { no: 34, jp: "かぎ", meaning: "kagi, KUNCI" },
+      { no: 35, jp: "えんぴつ", meaning: "enpitsu, PENSIL" },
+      { no: 36, jp: "ボールペン", meaning: "boorupen, BALLPOINT" },
+      { no: 37, jp: "ペン", meaning: "pen, PENA" },
+      { no: 38, jp: "ノート", meaning: "nooto, BUKU CATATAN" },
+      { no: 39, jp: "かみ", meaning: "kami, KERTAS" },
+      { no: 40, jp: "たばこ", meaning: "tabako, ROKOK" },
+      { no: 41, jp: "マッチ", meaning: "matchi, KOREK API" },
+      { no: 42, jp: "はいざら", meaning: "haizara, ASBAK" },
+      { no: 43, jp: "ライター", meaning: "raitaa, KOREK GAS" },
+      { no: 44, jp: "つくえ", meaning: "tsukue, MEJA" },
+      { no: 45, jp: "いす", meaning: "isu, KURSI" },
+      { no: 46, jp: "まど", meaning: "mado, JENDELA" },
+      { no: 47, jp: "でんき", meaning: "denki, LAMPU LISTRIK" },
+      { no: 48, jp: "スイッチ", meaning: "suitchi, SAKLAR" },
+      { no: 49, jp: "ドア", meaning: "doa, PINTU" },
+      { no: 50, jp: "テレビ", meaning: "terebi, TELEVISI" },
+      { no: 51, jp: "ラジオ", meaning: "rajio, RADIO" },
+      { no: 52, jp: "とけい", meaning: "tokei, JAM" },
+      { no: 53, jp: "カメラ", meaning: "kamera, KAMERA" },
+      { no: 54, jp: "じどうしゃ", meaning: "jidousha, MOBIL" },
+      { no: 55, jp: "いえ", meaning: "ie, RUMAH" },
+      { no: 56, jp: "にわ", meaning: "niwa, HALAMAN" },
+      { no: 57, jp: "かいしゃ", meaning: "kaisha, PERUSAHAAN" },
+      { no: 58, jp: "じむしょ", meaning: "jimusho, KANTOR" },
+      { no: 59, jp: "うけつけ", meaning: "uketsuke, BAGIAN PENERIMA TAMU" },
+      { no: 60, jp: "ロビー", meaning: "robii, LOBBY" },
+      { no: 61, jp: "へや", meaning: "heya, KAMAR" },
+      { no: 62, jp: "おてあらい", meaning: "otearai, TOILET" },
+      { no: 63, jp: "きょうしつ", meaning: "kyoushitsu, RUANG KELAS" },
+      { no: 64, jp: "しょくどう", meaning: "shokudou, KANTIN" },
+      { no: 65, jp: "せんもん", meaning: "senmon, JURUSAN" },
+      { no: 66, jp: "でんき", meaning: "denki, LISTRIK" },
+      { no: 67, jp: "きかい", meaning: "kikai, MESIN" },
+      { no: 68, jp: "コンピューター", meaning: "konpyuutaa, KOMPUTER" },
+      { no: 69, jp: "あさ", meaning: "asa, PAGI" },
+      { no: 70, jp: "ひる", meaning: "hiru, SIANG" },
+      { no: 71, jp: "ばん", meaning: "ban, MALAM" },
+      { no: 72, jp: "ごぜん", meaning: "gozen, SEBELUM JAM 12 SIANG" },
+      { no: 73, jp: "ごご", meaning: "gogo, SETELAH JAM 12 SIANG" },
+      { no: 74, jp: "えき", meaning: "eki, STASIUN" },
+      { no: 75, jp: "こうじょう", meaning: "koujou, PABRIK" },
+      { no: 76, jp: "ぎんこう", meaning: "ginkou, BANK" },
+      { no: 77, jp: "びょういん", meaning: "byouin, RUMAH SAKIT" },
+      { no: 78, jp: "デパート", meaning: "depaato, DEPARTMENT STORE" },
+      { no: 79, jp: "ほんや", meaning: "honya, TOKO BUKU" },
+      { no: 80, jp: "とこや", meaning: "tokoya, PANGKAS RAMBUT" },
+      { no: 81, jp: "たんじょうび", meaning: "tanjoubi, ULANG TAHUN" },
+      { no: 82, jp: "ひこうき", meaning: "hikouki, PESAWAT" },
+      { no: 83, jp: "しんかんせん", meaning: "shinkansen, KERETA CEPAT" },
+      { no: 84, jp: "でんしゃ", meaning: "densha, KERETA LISTRIK" },
+      { no: 85, jp: "ちかてつ", meaning: "chikatetsu, KERETA BAWAH TANAH" },
+      { no: 86, jp: "タクシー", meaning: "takushii, TAKSI" },
+      { no: 87, jp: "バス", meaning: "basu, BIS" },
+      { no: 88, jp: "じてんしゃ", meaning: "jitensha, SEPEDA" },
+      { no: 89, jp: "あるいて", meaning: "aruite, BERJALAN" },
+      { no: 90, jp: "ふね", meaning: "fune, KAPAL" },
+      { no: 91, jp: "ひとり(で)", meaning: "hitori de, SENDIRIAN" },
+      { no: 92, jp: "ともだち(と)", meaning: "tomodachi to, BERSAMA TEMAN" },
+      { no: 93, jp: "こいびと(と)", meaning: "koibito to, BERSAMA PACAR" },
+      { no: 94, jp: "あさごはん", meaning: "asagohan, SARAPAN" },
+      { no: 95, jp: "ひるごはん", meaning: "hirugohan, MAKAN SIANG" },
+      { no: 96, jp: "ばんごはん", meaning: "bangohan, MAKAN MALAM" },
+      { no: 97, jp: "たべもの", meaning: "tabemono, MAKANAN" },
+      { no: 98, jp: "ごはん", meaning: "gohan, NASI" },
+      { no: 99, jp: "パン", meaning: "pan, ROTI" },
+      { no: 100, jp: "にく", meaning: "niku, DAGING" },
+      { no: 101, jp: "さかな", meaning: "sakana, IKAN" },
+      { no: 102, jp: "たまご", meaning: "tamago, TELUR" },
+      { no: 103, jp: "やさい", meaning: "yasai, SAYURAN" },
+      { no: 104, jp: "くだもの", meaning: "kudamono, BUAH, BUAHAN" },
+      { no: 105, jp: "りんご", meaning: "ringo, APEL" },
+      { no: 106, jp: "みかん", meaning: "mikan, JERUK" },
+      { no: 107, jp: "バナナ", meaning: "banana, PISANG" },
+      { no: 108, jp: "ぶどう", meaning: "budou, ANGGUR" },
+      { no: 109, jp: "パイナップル", meaning: "painappuru, NANAS" },
+      { no: 110, jp: "すいか", meaning: "suika, SEMANGKA" },
+      { no: 111, jp: "のみもの", meaning: "nomimono, MINUMAN" },
+      { no: 112, jp: "コーヒー", meaning: "koohii, KOPI" },
+      { no: 113, jp: "こうちゃ", meaning: "koucha, TEH" },
+      { no: 114, jp: "おちゃ", meaning: "ocha, TEH JEPANG" },
+      { no: 115, jp: "ぎゅうにゅう", meaning: "gyuunyuu, SUSU SAPI" },
+      { no: 116, jp: "ジュース", meaning: "juusu, JUS" },
+      { no: 117, jp: "ビール", meaning: "biiru, BIR" },
+      { no: 118, jp: "ウイスキー", meaning: "uisukii, WISKY" },
+      { no: 119, jp: "おさけ", meaning: "osake, SAKE" },
+      { no: 120, jp: "みず", meaning: "mizu, AIR" },
+      { no: 121, jp: "シャツ", meaning: "shatsu, KEMEJA" },
+      { no: 122, jp: "ネクタイ", meaning: "nekutai, DASI" },
+      { no: 123, jp: "くつ", meaning: "kutsu, SEPATU" },
+      { no: 124, jp: "くすり", meaning: "kusuri, OBAT" },
+      { no: 125, jp: "はな", meaning: "hana, BUNGA" },
+      { no: 126, jp: "てがみ", meaning: "tegami, SURAT" },
+      { no: 127, jp: "きって", meaning: "kitte, PERANGKO" },
+      { no: 128, jp: "ふうとう", meaning: "fuutou, AMPLOP" },
+      { no: 129, jp: "エアメール", meaning: "eameeru, POS UDARA" },
+      { no: 130, jp: "はがき", meaning: "hagaki, KARTU POS" },
+      { no: 131, jp: "えはがき", meaning: "ehagaki, KARTU POS BERGAMBAR" },
+      { no: 132, jp: "きっぷ", meaning: "kippu, KARCIS" },
+      { no: 133, jp: "えいが", meaning: "eiga, FILM" },
+      { no: 134, jp: "こうぎ", meaning: "kougi, KULIAH" },
+      { no: 135, jp: "はし", meaning: "hashi, SUMPIT / JEMBATAN" },
+      { no: 136, jp: "スプーン", meaning: "supuun, SENDOK" },
+      { no: 137, jp: "フォーク", meaning: "fooku, GARPU" },
+      { no: 138, jp: "ナイフ", meaning: "naifu, PISAU" },
+      { no: 139, jp: "ドライバー", meaning: "doraibaa, OBENG" },
+      { no: 140, jp: "スパナ", meaning: "supana, KUNCI PAS" },
+      { no: 141, jp: "ペンチ", meaning: "penchi, TANG" },
+      { no: 142, jp: "はさみ", meaning: "hasami, GUNTING" },
+      { no: 143, jp: "ナイフ", meaning: "naifu, PISAU" },
+      { no: 144, jp: "かぞく", meaning: "kazoku, KELUARGA" },
+      { no: 145, jp: "きょうだい", meaning: "kyoudai, SAUDARA" },
+      { no: 146, jp: "おとうさん", meaning: "otousan, BAPAK (ORANG LAIN)" },
+      { no: 147, jp: "おかあさん", meaning: "okaasan, IBU (ORANG LAIN)" },
+      { no: 148, jp: "おにいさん", meaning: "oniisan, KAKAK LAKI (ORANG LAIN)" },
+      { no: 149, jp: "おねえさん", meaning: "oneesan, KAKAK PEREMPUAN (ORANG LAIN)" },
+      { no: 150, jp: "おとうとさん", meaning: "otoutosan, ADIK LAKI (ORANG LAIN)" },
+      { no: 151, jp: "いもうとさん", meaning: "imoutosan, ADIK PEREMPUAN (ORANG LAIN)" },
+      { no: 152, jp: "にもつ", meaning: "nimotsu, BARANG" },
+      { no: 153, jp: "カタログ", meaning: "katarogu, KATALOG" },
+      { no: 154, jp: "レポート", meaning: "repooto, LAPORAN" },
+      { no: 155, jp: "おかね", meaning: "okane, UANG" },
+      { no: 156, jp: "やま", meaning: "yama, GUNUNG" },
+      { no: 157, jp: "かわ", meaning: "kawa, SUNGAI" },
+      { no: 158, jp: "まち", meaning: "machi, KOTA" },
+      { no: 159, jp: "うみ", meaning: "umi, LAUT" },
+      { no: 160, jp: "ぶたにく", meaning: "butaniku, DAGING BABI" },
+      { no: 161, jp: "とりにく", meaning: "toriniku, DAGING AYAM" },
+      { no: 162, jp: "ぎゅうにく", meaning: "gyuuniku, DAGING SAPI" },
+      { no: 163, jp: "りょうり", meaning: "ryouri, MASAKAN" },
+      { no: 164, jp: "スポーツ", meaning: "supootsu, OLAH RAGA" },
+      { no: 165, jp: "ピンポン", meaning: "pinpon, PINGPONG" },
+      { no: 166, jp: "テニス", meaning: "tenisu, TENIS" },
+      { no: 167, jp: "サッカー", meaning: "sakkaa, SEPAK BOLA" },
+      { no: 168, jp: "スキー", meaning: "sukii, SKI" },
+      { no: 169, jp: "やきゅう", meaning: "yakyuu, BASEBALL" },
+      { no: 170, jp: "おんがく", meaning: "ongaku, MUSIK" },
+      { no: 171, jp: "うた", meaning: "uta, LAGU" },
+      { no: 172, jp: "ギター", meaning: "gitaa, GITAR" },
+      { no: 173, jp: "ダンス", meaning: "dansu, DANSA" },
+      { no: 174, jp: "かんじ", meaning: "kanji, HURUF KANJI" },
+      { no: 175, jp: "ひらがな", meaning: "hiragana, HURUF HIRAGANA" },
+      { no: 176, jp: "かたかな", meaning: "katakana, HURUF KATAKANA" },
+      { no: 177, jp: "ローマじ", meaning: "roomaji, HURUF ROMAWI" },
+      { no: 178, jp: "ゆうびんきょく", meaning: "yuubinkyoku, KANTOR POS" },
+      { no: 179, jp: "ポスト", meaning: "posuto, BIS SURAT" },
+      { no: 180, jp: "レストラン", meaning: "resutoran, RESTORAN" },
+      { no: 181, jp: "がっこう", meaning: "gakkou, SEKOLAH" },
+      { no: 182, jp: "たいしかん", meaning: "taishikan, KEDUBES" },
+      { no: 183, jp: "パスポート", meaning: "pasupooto, PASPOR" },
+      { no: 184, jp: "こうえん", meaning: "kouen, TAMAN" },
+      { no: 185, jp: "ビル", meaning: "biru, GEDUNG" },
+      { no: 186, jp: "おとこのひと", meaning: "otoko no hito, LAKI, LAKI" },
+      { no: 187, jp: "おんなのひと", meaning: "onna no hito, PEREMPUAN" },
+      { no: 188, jp: "うえ", meaning: "ue, ATAS" },
+      { no: 189, jp: "した", meaning: "shita, BAWAH" },
+      { no: 190, jp: "まえ", meaning: "mae, DEPAN" },
+      { no: 191, jp: "うしろ", meaning: "ushiro, BELAKANG" },
+      { no: 192, jp: "みぎ", meaning: "migi, KANAN" },
+      { no: 193, jp: "ひだり", meaning: "hidari, KIRI" },
+      { no: 194, jp: "なか", meaning: "naka, DALAM" },
+      { no: 195, jp: "そと", meaning: "soto, LUAR" },
+      { no: 196, jp: "あいだ", meaning: "aida, ANTARA" },
+      { no: 197, jp: "てんき", meaning: "tenki, CUACA" },
+      { no: 198, jp: "はれ", meaning: "hare, CERAH" },
+      { no: 199, jp: "くもり", meaning: "kumori, MENDUNG" },
+      { no: 200, jp: "あめ", meaning: "ame, HUJAN" },
+      { no: 201, jp: "ゆき", meaning: "yuki, SALJU" },
+      { no: 202, jp: "りょこう", meaning: "ryokou, TAMASYA" },
+      { no: 203, jp: "おみやげ", meaning: "omiyage, OLEH, OLEH" },
+      { no: 204, jp: "しごと", meaning: "shigoto, PEKERJAAN" },
+      { no: 205, jp: "せんせい", meaning: "sensei, GURU" },
+      { no: 206, jp: "サラリーマン", meaning: "sarariiman, KARYAWAN" },
+      { no: 207, jp: "おまわりさん", meaning: "omawarisan, POLISI" },
+      { no: 208, jp: "おいしゃさん", meaning: "oishasan, DOKTER" },
+      { no: 209, jp: "エンジニア", meaning: "enjinia, AHLI MESIN" },
+      { no: 210, jp: "ラジカセ", meaning: "rajikase, RADIO KASET" },
+      { no: 211, jp: "しお", meaning: "shio, GARAM" },
+      { no: 212, jp: "さとう", meaning: "satou, GULA" },
+      { no: 213, jp: "しょうゆ", meaning: "shouyu, KECAP ASIN" },
+      { no: 214, jp: "せっけん", meaning: "sekken, SABUN MANDI" },
+      { no: 215, jp: "タオル", meaning: "taoru, HANDUK" },
+      { no: 216, jp: "はみがき", meaning: "hamigaki, PASTA GIGI" },
+      { no: 217, jp: "はブラシ", meaning: "haburashi, SIKAT GIGI" },
+      { no: 218, jp: "シャンプー", meaning: "shanpuu, SAMPO" },
+      { no: 219, jp: "かさ", meaning: "kasa, PAYUNG" },
+      { no: 220, jp: "ふく", meaning: "fuku, PAKAIAN" },
+      { no: 221, jp: "きもの", meaning: "kimono, KIMONO" },
+      { no: 222, jp: "かお", meaning: "kao, WAJAH" },
+      { no: 223, jp: "かみ", meaning: "kami, RAMBUT" },
+      { no: 224, jp: "め", meaning: "me, MATA" },
+      { no: 225, jp: "みみ", meaning: "mimi, TELINGA" },
+      { no: 226, jp: "はな", meaning: "hana, HIDUNG" },
+      { no: 227, jp: "くち", meaning: "kuchi, MULUT" },
+      { no: 228, jp: "は", meaning: "ha, GIGI" },
+      { no: 229, jp: "て", meaning: "te, TANGAN" },
+      { no: 230, jp: "あし", meaning: "ashi, KAKI" },
+      { no: 231, jp: "でんきせいひん", meaning: "denkiseihin, PERALATAN LISTRIK" },
+      { no: 232, jp: "れいぞうこ", meaning: "reizouko, LEMARI ES" },
+      { no: 233, jp: "すいはんき", meaning: "suihanki, RICE COOKER" },
+      { no: 234, jp: "そうじき", meaning: "soujiki, VACUUM CLEANER" },
+      { no: 235, jp: "せんたくき", meaning: "sentakuki, MESIN CUCI" },
+      { no: 236, jp: "オーバー", meaning: "oobaa, MANTEL" },
+      { no: 237, jp: "コート", meaning: "kooto, JAS HUJAN" },
+      { no: 238, jp: "セーター", meaning: "seetaa, SWEATER" },
+      { no: 239, jp: "ぼうし", meaning: "boushi, TOPI" },
+      { no: 240, jp: "てぶくろ", meaning: "tebukuro, SARUNG TANGAN" },
+      { no: 241, jp: "マフラー", meaning: "mafuraa, SYAL" },
+      { no: 242, jp: "こうさてん", meaning: "kousaten, PEREMPATAN" },
+      { no: 243, jp: "しんごう", meaning: "shingou, LAMPU MERAH" },
+      { no: 244, jp: "しゅみ", meaning: "shumi, HOBBY" }
     ];
 
-    let selectedMode = 25;
-    let questions = [];
+    const MODES = [
+      { label: "Mode Soal 1–25", start: 1, end: 25 },
+      { label: "Mode Soal 26–50", start: 26, end: 50 },
+      { label: "Mode Soal 51–75", start: 51, end: 75 },
+      { label: "Mode Soal 76–100", start: 76, end: 100 },
+      { label: "Mode Soal 101–125", start: 101, end: 125 },
+      { label: "Mode Soal 126–150", start: 126, end: 150 },
+      { label: "Mode Soal 151–175", start: 151, end: 175 },
+      { label: "Mode Soal 176–200", start: 176, end: 200 },
+      { label: "Mode Soal 201–244", start: 201, end: 244 }
+    ];
+
+    const OPTION_LABELS = ["A", "B", "C", "D", "E", "F"];
+
+    let currentMode = null;
+    let quizQueue = [];
     let currentIndex = 0;
     let score = 0;
     let answered = false;
-    let userAnswers = [];
+    let history = [];
 
-    const startScreen = document.getElementById("startScreen");
-    const quizScreen = document.getElementById("quizScreen");
-    const resultScreen = document.getElementById("resultScreen");
-    const questionCounter = document.getElementById("questionCounter");
-    const scoreDisplay = document.getElementById("scoreDisplay");
-    const progressBar = document.getElementById("progressBar");
-    const questionWord = document.getElementById("questionWord");
-    const optionsContainer = document.getElementById("optionsContainer");
-    const nextBtn = document.getElementById("nextBtn");
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const modeGrid = document.getElementById("mode-grid");
 
-    function shuffle(array) {
-      const copy = [...array];
+    const activeModeBadge = document.getElementById("active-mode-badge");
+    const qCounter = document.getElementById("q-counter");
+    const scoreCounter = document.getElementById("score-counter");
+    const progressFill = document.getElementById("progress-fill");
+    const cardNumTag = document.getElementById("card-num-tag");
+    const jpWordEl = document.getElementById("jp-word");
+    const optionsList = document.getElementById("options-list");
+    const nextBtn = document.getElementById("next-btn");
+
+    // Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
@@ -592,14 +743,31 @@
       return copy;
     }
 
-    function startQuiz(count) {
-      selectedMode = count;
-      questions = shuffle(VOCAB_DATA).slice(0, count);
+    function renderModes() {
+      modeGrid.innerHTML = "";
+      MODES.forEach((mode) => {
+        const count = mode.end - mode.start + 1;
+        const btn = document.createElement("button");
+        btn.className = "mode-btn";
+        btn.innerHTML = `
+          <span class="mode-title">${mode.label}</span>
+          <span class="mode-sub">${count} soal</span>
+        `;
+        btn.addEventListener("click", () => startQuiz(mode));
+        modeGrid.appendChild(btn);
+      });
+    }
+
+    function startQuiz(mode) {
+      currentMode = mode;
+      // Ambil rentang soal sesuai mode, lalu acak urutannya
+      const sliced = VOCAB_DATA.slice(mode.start - 1, mode.end);
+      quizQueue = shuffleArray(sliced);
       currentIndex = 0;
       score = 0;
-      userAnswers = [];
-      answered = false;
+      history = [];
 
+      activeModeBadge.textContent = mode.label;
       startScreen.classList.add("hidden");
       resultScreen.classList.add("hidden");
       quizScreen.classList.remove("hidden");
@@ -607,205 +775,185 @@
       renderQuestion();
     }
 
+    function generateChoices(correctItem) {
+      // Hindari homonim (kata Jepang sama atau arti sama) sebagai pengecoh
+      const distractorPool = VOCAB_DATA.filter(
+        (item) => item.jp !== correctItem.jp && item.meaning !== correctItem.meaning
+      );
+
+      const uniqueMeanings = new Set();
+      const distractors = [];
+      for (const item of shuffleArray(distractorPool)) {
+        if (!uniqueMeanings.has(item.meaning)) {
+          uniqueMeanings.add(item.meaning);
+          distractors.push(item.meaning);
+        }
+        if (distractors.length === 5) break;
+      }
+
+      return shuffleArray([correctItem.meaning, ...distractors]);
+    }
+
     function renderQuestion() {
       answered = false;
       nextBtn.disabled = true;
-      nextBtn.textContent = currentIndex === questions.length - 1 ? "Lihat Hasil" : "Soal Berikutnya";
+      nextBtn.textContent =
+        currentIndex === quizQueue.length - 1 ? "Lihat Hasil" : "Soal Berikutnya";
 
-      const current = questions[currentIndex];
-      questionCounter.textContent = `Soal ${currentIndex + 1} / ${questions.length}`;
-      scoreDisplay.textContent = `Benar: ${score}`;
-      progressBar.style.width = `${(currentIndex / questions.length) * 100}%`;
-      questionWord.textContent = current.jp;
+      const currentItem = quizQueue[currentIndex];
+      const total = quizQueue.length;
 
-      const distractors = shuffle(
-        VOCAB_DATA.filter((item) => item.id !== current.id)
-      )
-        .slice(0, 5)
-        .map((item) => item.id);
+      qCounter.textContent = `${currentIndex + 1}/${total}`;
+      scoreCounter.textContent = score;
+      progressFill.style.width = `${(currentIndex / total) * 100}%`;
+      cardNumTag.textContent = `Kartu #${currentItem.no}`;
+      jpWordEl.textContent = currentItem.jp;
 
-      const choices = shuffle([current.id, ...distractors]);
+      const choices = generateChoices(currentItem);
+      optionsList.innerHTML = "";
 
-      optionsContainer.innerHTML = "";
       choices.forEach((choiceText, idx) => {
         const btn = document.createElement("button");
-        btn.type = "button";
         btn.className = "option-btn";
-        btn.dataset.value = choiceText;
-
-        const keySpan = document.createElement("span");
-        keySpan.className = "option-key";
-        keySpan.textContent = idx + 1;
-
-        const textSpan = document.createElement("span");
-        textSpan.textContent = choiceText;
-
-        btn.appendChild(keySpan);
-        btn.appendChild(textSpan);
-        btn.addEventListener("click", () => handleAnswer(choiceText, btn));
-        optionsContainer.appendChild(btn);
+        btn.innerHTML = `
+          <span class="option-key">${OPTION_LABELS[idx]}</span>
+          <span>${choiceText}</span>
+        `;
+        btn.addEventListener("click", () => handleAnswer(btn, choiceText, currentItem));
+        optionsList.appendChild(btn);
       });
     }
 
-    function handleAnswer(selectedText, selectedBtn) {
+    function handleAnswer(selectedBtn, selectedText, currentItem) {
       if (answered) return;
       answered = true;
 
-      const current = questions[currentIndex];
-      const isCorrect = selectedText === current.id;
-      const allButtons = optionsContainer.querySelectorAll(".option-btn");
+      const isCorrect = selectedText === currentItem.meaning;
+      if (isCorrect) {
+        score++;
+        scoreCounter.textContent = score;
+      }
 
+      history.push({
+        no: currentItem.no,
+        jp: currentItem.jp,
+        correctMeaning: currentItem.meaning,
+        userAnswer: selectedText,
+        isCorrect
+      });
+
+      const allButtons = optionsList.querySelectorAll(".option-btn");
       allButtons.forEach((btn) => {
         btn.disabled = true;
-        if (btn.dataset.value === current.id) {
+        const text = btn.children[1].textContent;
+        if (text === currentItem.meaning) {
           btn.classList.add("correct");
+        } else if (btn === selectedBtn && !isCorrect) {
+          btn.classList.add("wrong");
         }
       });
 
-      if (isCorrect) {
-        score++;
-      } else {
-        selectedBtn.classList.add("wrong");
-      }
-
-      userAnswers.push({
-        jp: current.jp,
-        correctId: current.id,
-        userId: selectedText,
-        isCorrect: isCorrect
-      });
-
-      scoreDisplay.textContent = `Benar: ${score}`;
-      progressBar.style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+      progressFill.style.width = `${((currentIndex + 1) / quizQueue.length) * 100}%`;
       nextBtn.disabled = false;
-    }
-
-    function nextQuestion() {
-      if (!answered) return;
-      if (currentIndex + 1 < questions.length) {
-        currentIndex++;
-        renderQuestion();
-      } else {
-        showResults();
-      }
     }
 
     function showResults() {
       quizScreen.classList.add("hidden");
       resultScreen.classList.remove("hidden");
 
-      const total = questions.length;
+      const total = quizQueue.length;
       const percent = Math.round((score / total) * 100);
 
-      document.getElementById("resultModeBadge").textContent = `Mode ${total} Soal`;
-      document.getElementById("scorePercent").textContent = `${percent}%`;
-      document.getElementById("scoreFraction").textContent = `${score} / ${total}`;
+      document.getElementById("result-mode-badge").textContent = currentMode.label;
+      document.getElementById("final-score").textContent = `${score} / ${total}`;
+      document.getElementById("final-percent").textContent = `Akurasi: ${percent}%`;
 
-      let message = "Terus berlatih, kamu pasti bisa!";
-      if (percent === 100) {
-        message = "Sempurna! Semua kosakata terjawab benar!";
-      } else if (percent >= 80) {
-        message = "Luar biasa! Pemahaman kosakatamu sangat baik.";
-      } else if (percent >= 60) {
-        message = "Cukup bagus! Ulangi beberapa kosakata yang masih keliru.";
-      }
-      document.getElementById("resultMessage").textContent = message;
-
-      const filterBtns = document.querySelectorAll(".filter-btn");
-      filterBtns.forEach((b, i) => b.classList.toggle("active", i === 0));
-      renderReviewList("all");
+      renderReview("all");
     }
 
-    function filterReview(type, btnElement) {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btnElement.classList.add("active");
-      renderReviewList(type);
-    }
-
-    function renderReviewList(filterType) {
-      const reviewList = document.getElementById("reviewList");
+    function renderReview(filter) {
+      const reviewList = document.getElementById("review-list");
       reviewList.innerHTML = "";
 
-      const filtered = userAnswers.filter((item) => {
-        if (filterType === "wrong") return !item.isCorrect;
-        if (filterType === "correct") return item.isCorrect;
-        return true;
-      });
+      const filtered =
+        filter === "wrong" ? history.filter((item) => !item.isCorrect) : history;
 
       if (filtered.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "review-item";
-        empty.style.textAlign = "center";
-        empty.style.color = "var(--text-muted)";
-        empty.textContent = "Tidak ada data pada filter ini.";
-        reviewList.appendChild(empty);
+        reviewList.innerHTML = `<p style="color: var(--text-muted); text-align: center; padding: 16px;">Tidak ada jawaban salah. Sempurna!</p>`;
         return;
       }
 
       filtered.forEach((item) => {
         const div = document.createElement("div");
         div.className = `review-item ${item.isCorrect ? "is-correct" : "is-wrong"}`;
-
-        const jpDiv = document.createElement("div");
-        jpDiv.className = "review-jp";
-        jpDiv.textContent = item.jp;
-
-        const detailDiv = document.createElement("div");
-        detailDiv.className = "review-detail";
-
-        if (item.isCorrect) {
-          detailDiv.innerHTML = `Jawabanmu: <span class="text-green">${escapeHtml(item.userId)}</span>`;
-        } else {
-          detailDiv.innerHTML = `Jawabanmu: <span class="text-red">${escapeHtml(item.userId)}</span> • Benar: <span class="text-green">${escapeHtml(item.correctId)}</span>`;
-        }
-
-        div.appendChild(jpDiv);
-        div.appendChild(detailDiv);
+        div.innerHTML = `
+          <div>
+            <div class="review-jp">${item.jp}</div>
+            <small style="color: var(--text-muted);">Kartu #${item.no}</small>
+          </div>
+          <div class="review-ans">
+            <div style="color: var(--correct-text); font-weight: 600;">${item.correctMeaning}</div>
+            ${
+              item.isCorrect
+                ? ""
+                : `<small style="color: var(--wrong-text);">Jawabanmu: ${item.userAnswer}</small>`
+            }
+          </div>
+        `;
         reviewList.appendChild(div);
       });
     }
 
-    function escapeHtml(str) {
-      const div = document.createElement("div");
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function confirmQuit() {
-      if (currentIndex === 0 && !answered) {
-        goToMenu();
-        return;
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < quizQueue.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
       }
-      if (confirm("Kembali ke menu utama? Progres kuis saat ini akan direset.")) {
-        goToMenu();
-      }
-    }
+    });
 
-    function goToMenu() {
+    document.getElementById("back-menu-btn").addEventListener("click", () => {
       quizScreen.classList.add("hidden");
+      startScreen.classList.remove("hidden");
+    });
+
+    document.getElementById("home-btn").addEventListener("click", () => {
       resultScreen.classList.add("hidden");
       startScreen.classList.remove("hidden");
-    }
+    });
 
-    function restartSameMode() {
-      startQuiz(selectedMode);
-    }
+    document.getElementById("retry-btn").addEventListener("click", () => {
+      startQuiz(currentMode);
+    });
 
-    // Dukungan keyboard (tombol 1-6 untuk memilih, Enter untuk lanjut)
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderReview(btn.dataset.filter);
+      });
+    });
+
+    // Pintasan keyboard: 1-6 atau A-F untuk menjawab, Enter/Spasi untuk lanjut
     document.addEventListener("keydown", (e) => {
       if (quizScreen.classList.contains("hidden")) return;
 
-      if (!answered && ["1", "2", "3", "4", "5", "6"].includes(e.key)) {
-        const index = parseInt(e.key, 10) - 1;
-        const buttons = optionsContainer.querySelectorAll(".option-btn");
-        if (buttons[index]) {
-          buttons[index].click();
-        }
-      } else if (answered && e.key === "Enter") {
+      const key = e.key.toUpperCase();
+      const numIdx = ["1", "2", "3", "4", "5", "6"].indexOf(key);
+      const letterIdx = OPTION_LABELS.indexOf(key);
+      const targetIdx = numIdx !== -1 ? numIdx : letterIdx;
+
+      if (targetIdx !== -1 && !answered) {
+        const buttons = optionsList.querySelectorAll(".option-btn");
+        if (buttons[targetIdx]) buttons[targetIdx].click();
+      } else if ((e.key === "Enter" || e.key === " ") && answered) {
         e.preventDefault();
-        nextQuestion();
+        nextBtn.click();
       }
     });
+
+    renderModes();
   </script>
 </body>
 </html>
